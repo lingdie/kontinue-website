@@ -1,13 +1,12 @@
 # Kontinue Docs
 
-Kontinue 的中英文使用与开发手册。Node.js 从 Markdown 生成静态页面，浏览文档无需连接沙箱集群。
+[Kontinue](https://github.com/lingdie/kontinue) 的中英文使用与开发手册。Node.js 从 Markdown 生成静态页面，浏览文档无需连接沙箱集群。
 
 ## 本地运行
 
 在仓库根目录执行以下命令，使用 Node.js 22 或更新版本。
 
 ```sh
-cd website
 npm ci
 npm start
 ```
@@ -22,7 +21,7 @@ npm start
 - `/en/v0.1.0-dev.1/quickstart/#connect` 固定引用初版英文文档的连接章节。
 - 原有的 `/zh/quickstart/` 等入口自动跳到开发版，保留查询参数和章节锚点。
 
-使用者指南见 `v0.1.0-dev.2`，交互架构图自 `v0.1.0-dev.3` 起提供。`v0.1.0-dev.4` 增加 CSV 任务、沙箱配置与请求排错指南。发布下一份文档快照时，在 website 目录运行 `npm run docs:snapshot -- v0.1.0-dev.5`，然后执行 `npm run build`。脚本把当时的双语正文、首页文案、导航和示例写入 `versions/`，拒绝覆盖同名快照。将新文件随网站源码一同保存即可。以后编辑 `content/` 只会更新 dev。各版本共用界面和阅读交互。
+使用者指南见 `v0.1.0-dev.2`，交互架构图自 `v0.1.0-dev.3` 起提供。`v0.1.0-dev.4` 增加 CSV 任务、沙箱配置与请求排错指南。发布下一份文档快照时，在仓库根目录运行 `npm run docs:snapshot -- v0.1.0-dev.5`，然后执行 `npm run build`。脚本把当时的双语正文、首页文案、导航和示例写入 `versions/`，拒绝覆盖同名快照。将新文件随网站源码一同保存即可。以后编辑 `content/` 只会更新 dev。各版本共用界面和阅读交互。
 
 ## 写一篇文档
 
@@ -38,7 +37,7 @@ npm start
 
 ## Local development
 
-From the repository root, run `cd website && npm ci && npm start` with Node.js 22 or later. Use `npm run dev` while editing, then refresh the page. Build the static site with `npm run build` and serve the contents of `dist/` at the origin root with directory indexes enabled.
+From the repository root, run `npm ci && npm start` with Node.js 22 or later. Use `npm run dev` while editing, then refresh the page. Build the static site with `npm run build` and serve the contents of `dist/` at the origin root with directory indexes enabled.
 
 Both editions share page slugs, section anchors and runnable examples. Write the English page against the implementation first, then translate it into Chinese. Keep API fields, component identifiers, code samples and source references aligned. The build generates navigation, section links and a separate search index for each language.
 
