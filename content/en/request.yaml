@@ -1,0 +1,210 @@
+# Kontinue development checkout based on 66df5b8. Direct worker RPC, ready memory template.
+resources:
+- name: "Client"
+  id: client
+  description: |
+    Sends lifecycle requests to the API server and command requests to the gateway.
+- name: "Control plane & edge"
+  id: control
+  children:
+  - name: "API server"
+    id: api
+    description: |
+      Allocates instances and commits lifecycle state.
+  - name: "Gateway"
+    id: gateway
+    description: |
+      Checks the sandbox token and forwards requests to the target port on the Carrier Pod IP.
+- name: "State & catalog"
+  id: store
+  children:
+  - name: "PostgreSQL"
+    id: db
+    description: |
+      Stores sandboxes, templates and execution generations.
+  - name: "Redis"
+    id: redis
+    description: |
+      Tracks idle Carriers, worker ownership and active routes.
+  - name: "Snapshot store"
+    id: s3
+    description: |
+      Holds checkpoint chunks and manifests that other workers can read.
+- name: "Kubernetes worker"
+  id: node
+  children:
+  - name: "kontinued"
+    id: worker
+    description: |
+      Prepares checkpoint files, invokes runsc and initializes ktd.
+  - name: "Carrier network namespace"
+    id: carrier
+    children:
+    - name: "ktd and workload"
+      id: guest
+      description: |
+        Inside the sandbox, ktd runs as PID 1. It installs instance credentials, executes commands and serves file requests.
+perspectives:
+- name: "Sandbox creation and command execution"
+  sequence:
+    start: client
+    steps:
+    - to: api
+      label: "Create sandbox"
+      description: |
+        The client requests a sandbox from a ready memory template. The API server assigns a sandbox ID.
+        ##### internal/apiserver/server.go · CreateSandbox
+    - toAndBack: db
+      label: "Record intent"
+      description: |
+        Persist CREATING and the execution generation so the control plane can continue after an interruption.
+        ##### internal/apiserver/server.go · createSandboxRecord
+    - toAndBack: redis
+      label: "Reserve a Carrier"
+      description: |
+        Filter compatible workers and claim an idle Carrier for this lifecycle.
+        ##### internal/apiserver/placement.go · SelectAndClaimSlot
+    - toAndBack: db
+      label: "Persist assignment"
+      description: |
+        Save the node, slot and Pod identity before dispatching activation.
+        ##### internal/apiserver/activation.go · advanceActivation
+    - to: worker
+      label: "Activate slot"
+      description: |
+        Send ActivateSlot over worker RPC. Arena prepares the restore view for this template.
+        ##### internal/node/hydrator/service.go · hydrateSlot
+    - toAndBack: guest
+      label: "Restore and initialize"
+      description: |
+        The worker runs runsc restore, then calls HeldInit on ktd to set the instance credentials and resume the workload.
+        ##### internal/node/hydrator/service.go · waitAndHeldInit
+    - to: api
+      label: "Activation receipt"
+      description: |
+        The worker returns the slot, generation and Pod IP. The API checks the receipt.
+        ##### internal/apiserver/activation.go · advanceActivation
+      color: gray
+    - toAndBack: db
+      label: "Commit RUNNING"
+      description: |
+        Persist the running state and its event. The route still needs to be published.
+        ##### internal/apiserver/activation.go · advanceActivation
+    - toAndBack: redis
+      label: "Publish route"
+      description: |
+        Publish the route with the worker ownership and execution ID checks. Redis rejects stale updates.
+        ##### internal/store/redis.go · PublishRoute
+    - to: client
+      label: "Return instance"
+      description: |
+        The API server returns sandboxId and accessToken to the client.
+        ##### internal/apiserver/server.go · handleSandboxes
+      color: gray
+    - to: gateway
+      label: "Execute command"
+      description: |
+        Send the instance ID and access token to the gateway for the first command.
+        ##### internal/gateway/proxy.go · handleProxy
+    - toAndBack: redis
+      label: "Admit request"
+      description: |
+        Redis records the in-flight request and returns its route. The gateway validates the sandbox token before forwarding.
+        ##### internal/store/redis.go · AdmitRoute
+    - toAndBack: guest
+      label: "Execute via ktd"
+      description: |
+        The gateway forwards the process request to ktd at the Carrier Pod IP. ktd executes the command and returns the result.
+        ##### crates/ktd/src/lib.rs · dispatch_route
+    - to: client
+      label: "Return output"
+      description: |
+        The client reads stdout and the exit code.
+        ##### internal/gateway/proxy.go · handleProxy
+      color: gray
+- name: "Runtime topology"
+  relations:
+  - from: client
+    to: api
+    label: "Lifecycle"
+  - from: client
+    to: gateway
+    label: "Exec / files"
+  - from: api
+    to: db
+    label: "State"
+  - from: api
+    to: redis
+    label: "Reserve / route"
+  - from: api
+    to: worker
+    label: "Activate"
+  - from: gateway
+    to: redis
+    label: "Admit route"
+  - from: gateway
+    to: guest
+    label: "Forward"
+  - from: worker
+    to: guest
+    label: "Restore / init"
+  - from: worker
+    to: s3
+    label: "Fetch pages"
+  walkthrough:
+  - select: client, api
+    highlight: api
+    text: |
+      The client requests a sandbox from a ready memory template. The API server assigns a sandbox ID.
+  - select: api, db
+    highlight: db
+    text: |
+      Persist CREATING and the execution generation so the control plane can continue after an interruption.
+  - select: api, redis
+    highlight: redis
+    text: |
+      Filter compatible workers and claim an idle Carrier for this lifecycle.
+  - select: api, db
+    highlight: db
+    text: |
+      Save the node, slot and Pod identity before dispatching activation.
+  - select: api, worker
+    highlight: worker
+    text: |
+      Send ActivateSlot over worker RPC. Arena prepares the restore view for this template.
+  - select: worker, guest
+    highlight: guest
+    text: |
+      The worker runs runsc restore, then calls HeldInit on ktd to set the instance credentials and resume the workload.
+  - select: worker, api
+    highlight: api
+    text: |
+      The worker returns the slot, generation and Pod IP. The API checks the receipt.
+  - select: api, db
+    highlight: db
+    text: |
+      Persist the running state and its event. The route still needs to be published.
+  - select: api, redis
+    highlight: redis
+    text: |
+      Publish the route with the worker ownership and execution ID checks. Redis rejects stale updates.
+  - select: api, client
+    highlight: client
+    text: |
+      The API server returns sandboxId and accessToken to the client.
+  - select: client, gateway
+    highlight: gateway
+    text: |
+      Send the instance ID and access token to the gateway for the first command.
+  - select: gateway, redis
+    highlight: redis
+    text: |
+      Redis records the in-flight request and returns its route. The gateway validates the sandbox token before forwarding.
+  - select: gateway, guest
+    highlight: guest
+    text: |
+      The gateway forwards the process request to ktd at the Carrier Pod IP. ktd executes the command and returns the result.
+  - select: gateway, client
+    highlight: client
+    text: |
+      The client reads stdout and the exit code.

@@ -1,0 +1,258 @@
+{
+  "groups": [
+    {
+      "zh": "开始使用",
+      "en": "Getting started",
+      "pages": [
+        [
+          "",
+          "book-open",
+          "文档概览",
+          "Overview"
+        ],
+        [
+          "quickstart",
+          "zap",
+          "快速开始",
+          "Quickstart"
+        ],
+        [
+          "architecture",
+          "workflow",
+          "架构概览",
+          "Architecture"
+        ]
+      ]
+    },
+    {
+      "zh": "开发指南",
+      "en": "Guides",
+      "pages": [
+        [
+          "lifecycle",
+          "rotate-cw",
+          "沙箱生命周期",
+          "Sandbox lifecycle"
+        ],
+        [
+          "templates",
+          "layers-3",
+          "内存模板",
+          "Memory templates"
+        ],
+        [
+          "commands",
+          "square-terminal",
+          "命令与进程",
+          "Commands & processes"
+        ],
+        [
+          "files",
+          "folder-open",
+          "文件与共享卷",
+          "Files & volumes"
+        ]
+      ]
+    },
+    {
+      "zh": "参考手册",
+      "en": "Reference",
+      "pages": [
+        [
+          "sdk",
+          "code-xml",
+          "SDK 参考",
+          "SDK reference"
+        ],
+        [
+          "api",
+          "braces",
+          "HTTP API",
+          "HTTP API"
+        ],
+        [
+          "deployment",
+          "server",
+          "Kubernetes 部署",
+          "Kubernetes deployment"
+        ]
+      ]
+    }
+  ],
+  "copy": {
+    "zh": {
+      "docs": "文档",
+      "search": "搜索文档",
+      "nav": "文档导航",
+      "menu": "打开导航",
+      "close": "关闭",
+      "theme": "切换阅读外观",
+      "light": "浅色",
+      "dark": "深色",
+      "language": "切换语言",
+      "skip": "跳到正文",
+      "handbook": "开发者手册",
+      "title": "Kontinue 文档",
+      "intro": "在 Kubernetes 上运行有状态沙箱。用一个模板启动工作环境，随时挂起、恢复，或从同一份内存派生新的实例。",
+      "start": "快速开始",
+      "design": "了解架构",
+      "explore": "探索文档",
+      "example": "运行第一条命令",
+      "prerequisite": "连接本地集群后，在沙箱中打印一行文字。",
+      "setup": "环境准备",
+      "exampleLang": "示例语言",
+      "cards": [
+        [
+          "lifecycle",
+          "box",
+          "peach",
+          "沙箱生命周期",
+          "创建一个沙箱，挂起进程，再从上次停下的地方继续。"
+        ],
+        [
+          "templates",
+          "layers-3",
+          "sage",
+          "内存模板",
+          "把预热好的进程存成模板，供多个实例独立使用。"
+        ],
+        [
+          "sdk",
+          "code-xml",
+          "lilac",
+          "SDK 参考",
+          "查阅 Python 和 TypeScript 的调用方式与连接配置。"
+        ]
+      ],
+      "outline": "本页目录",
+      "previous": "上一篇",
+      "next": "下一篇",
+      "results": "搜索结果",
+      "searchPrompt": "搜索页面、命令或 API…",
+      "typical": "常用页面",
+      "keyboard": "选择",
+      "open": "打开",
+      "footer": "开发者文档"
+    },
+    "en": {
+      "docs": "Docs",
+      "search": "Search docs",
+      "nav": "Documentation",
+      "menu": "Open navigation",
+      "close": "Close",
+      "theme": "Change appearance",
+      "light": "Light",
+      "dark": "Dark",
+      "language": "Change language",
+      "skip": "Skip to content",
+      "handbook": "Developer handbook",
+      "title": "Kontinue Docs",
+      "intro": "Run stateful sandboxes on Kubernetes. Start from a warm template, pause and resume a process, or fork its memory into independent instances.",
+      "start": "Quickstart",
+      "design": "Architecture",
+      "explore": "Explore the docs",
+      "example": "Run your first command",
+      "prerequisite": "Connect to a local cluster and print a line from inside a sandbox.",
+      "setup": "Set up your environment",
+      "exampleLang": "Example language",
+      "cards": [
+        [
+          "lifecycle",
+          "box",
+          "peach",
+          "Sandbox lifecycle",
+          "Create a sandbox, pause a process, and pick up where it left off."
+        ],
+        [
+          "templates",
+          "layers-3",
+          "sage",
+          "Memory templates",
+          "Capture a warmed-up process and reuse it across independent instances."
+        ],
+        [
+          "sdk",
+          "code-xml",
+          "lilac",
+          "SDK reference",
+          "Look up Python and TypeScript calls and connection settings."
+        ]
+      ],
+      "outline": "On this page",
+      "previous": "Previous",
+      "next": "Next",
+      "results": "Search results",
+      "searchPrompt": "Search pages, commands or APIs…",
+      "typical": "Popular pages",
+      "keyboard": "Select",
+      "open": "Open",
+      "footer": "Developer documentation"
+    }
+  },
+  "snippets": {
+    "python": [
+      "python",
+      "from kontinue import Sandbox\n\nwith Sandbox.create(base_image=\"docker.io/kontinue/python-agent:dev\") as sandbox:\n    result = sandbox.commands.run(\"echo 'Hello, Kontinue!'\")\n    print(result.stdout.strip())"
+    ],
+    "typescript": [
+      "typescript",
+      "import { Sandbox } from \"./sdk/typescript/index.ts\"\n\nconst sandbox = await Sandbox.create({ baseImage: \"docker.io/kontinue/python-agent:dev\" })\ntry {\n  const result = await sandbox.commands.run(\"echo 'Hello, Kontinue!'\")\n  console.log(result.stdout.trim())\n} finally {\n  await sandbox.kill()\n}"
+    ],
+    "connection": [
+      "bash",
+      "export KONTINUE_API_URL=http://127.0.0.1:18081\nexport KONTINUE_GATEWAY_URL=http://127.0.0.1:18080\nexport PYTHONPATH=\"$PWD/sdk/python${PYTHONPATH:+:$PYTHONPATH}\""
+    ],
+    "tenant": [
+      "bash",
+      "export KONTINUE_TENANT_TOKEN=\"$(\n  kubectl --context kind-kontinue-dev -n kontinue-system \\\n    get secret kontinue-api-credentials -o json |\n  python3 -c '\nimport base64, json, sys\ndata = json.load(sys.stdin)[\"data\"][\"tenants.json\"]\ntoken = json.loads(base64.b64decode(data))[\"local\"]\nprint(token[0] if isinstance(token, list) else token)'\n)\""
+    ],
+    "templateDemo": [
+      "bash",
+      "python3 examples/demo_memory_template.py"
+    ],
+    "create": [
+      "bash",
+      "curl --fail-with-body \"$KONTINUE_API_URL/v1/sandboxes\" \\\n  -H \"Authorization: Bearer $KONTINUE_TENANT_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Idempotency-Key: $CREATE_KEY\" \\\n  -d '{\"baseImage\":\"docker.io/kontinue/python-agent:dev\",\"idleTimeoutSeconds\":300}'"
+    ],
+    "gateway": [
+      "bash",
+      "curl --fail-with-body \"$KONTINUE_GATEWAY_URL/v1/process/exec\" \\\n  -H \"X-Kontinue-Sandbox-ID: $SANDBOX_ID\" \\\n  -H \"X-Kontinue-Token: $ACCESS_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"command\":[\"/bin/sh\",\"-c\",\"echo hello\"]}'"
+    ],
+    "release": [
+      "bash",
+      "curl --fail-with-body -X DELETE \"$KONTINUE_API_URL/v1/sandboxes/$SANDBOX_ID\" \\\n  -H \"Authorization: Bearer $KONTINUE_TENANT_TOKEN\""
+    ],
+    "manifest": [
+      "bash",
+      "helm lint --strict deploy/production -f site.yaml\nhelm template kontinue deploy/production -n kontinue-system -f site.yaml |\n  kubectl -n kontinue-system apply --dry-run=server -f -"
+    ],
+    "install": [
+      "bash",
+      "helm upgrade --install kontinue deploy/production \\\n  -n kontinue-system -f site.yaml --wait --timeout 10m\nkubectl -n kontinue-system get deploy,daemonset,pods"
+    ]
+  },
+  "content": {
+    "zh": {
+      "quickstart": "在本地 Kind 集群里创建一个沙箱，让它打印 `Hello, Kontinue!`。下面的命令都在 Kontinue 仓库根目录运行。\n\n## 准备集群 {#cluster}\n\n准备 Docker、kind、kubectl、Go、Rust、Python 3.10+，以及 Helm 或 Cilium CLI。Linux 工作节点需要能挂载 `/dev/fuse`。使用已有集群时，可以直接跳到下一节。\n\n```bash\nmake kind-up\nkubectl --context kind-kontinue-dev -n kontinue-system get pods\n```\n\n首次启动会编译组件、构建镜像，再把镜像导入集群。等 API Server、Gateway 和工作节点上的 kontinued 就绪，再继续。\n\n## 连接 API 和网关 {#connect}\n\nKind 把生命周期 API 映射到本机 18081，网关映射到 18080。Python 客户端随仓库提供，把它加入当前终端的模块搜索路径。\n\n{{connection}}\n\n从开发集群读取本地租户的凭据。使用其他集群时，换成管理员提供的两个地址和租户令牌。\n\n{{tenant}}\n\n## 运行第一条命令 {#run}\n\n把下面的代码保存为仓库根目录下的 `hello.py`，在刚才的终端执行 `python3 hello.py`。示例使用集群已导入的 Python 镜像。\n\n{{python}}\n\n看到 `Hello, Kontinue!` 就说明创建请求和网关调用都已成功。离开 `with` 代码块时，SDK 会删除这个沙箱。要保留正在运行的程序，可以改用[挂起和恢复](../lifecycle/#pause)。\n\n## 接下来做什么 {#next}\n\n想看内存里的数据如何被复制，试试[双实例模板实验](../templates/#experiment)。如果只准备跑这一次，执行 `make kind-down` 会删除整个本地 kontinue-dev 集群；还要用它时请保留。\n",
+      "architecture": "一次沙箱创建会经过 API Server、工作节点和网关。看懂它们各自负责什么，排查“创建成功但命令没有返回”就有了起点。\n\n## 谁负责什么 {#components}\n\n| 组件 | 职责 |\n| --- | --- |\n| API Server | 接受创建、挂起和恢复请求，把沙箱状态写入 PostgreSQL。 |\n| Carrier Pod | 提供已分配的 Pod IP 和网络命名空间，等待工作负载进入。 |\n| kontinued | 运行在工作节点上，准备快照、启动 gVisor 并报告就绪。 |\n| ktd | 沙箱里的 PID 1，接收新实例身份，执行命令和文件操作。 |\n| Gateway | 根据 Redis 里的路由，把已认证的请求送到对应沙箱。 |\n\n## 从请求到第一条命令 {#request}\n\n1. 客户端向 API 提交镜像或模板 ID。API 分配沙箱 ID，把初始状态记为 `CREATING`。\n2. 控制面选择兼容的工作节点并领取一个 Carrier。池里没有空位时，需要先创建一个 Pod。\n3. 节点启动或恢复工作负载。ktd 接收本次执行的身份和凭据，再放行进程。\n4. API 记录 `RUNNING` 并发布路由。客户端拿到访问令牌后，命令和文件请求走网关。\n\n## 恢复时从哪里读内存 {#restore}\n\n同一份快照可以有三种读取路径。L1 直接复用固定在 tmpfs 的文件。L2 从节点本地的内容寻址存储拼出快照。L3 通过 ArenaFS 按需取页，缺失的数据由对端节点或对象存储提供。\n\n恢复进程内存时，目标节点的指令集架构、CPU 特征和 runsc 版本必须与快照兼容。排查恢复失败时，先检查这些条件，再看本地缓存。\n",
+      "lifecycle": "一个沙箱有一个稳定的 ID。挂起后，同一个 ID 还能找回原来的进程。要从当前状态并行试两条路径，可以派生新实例。\n\n## 创建与重试 {#create}\n\n从基础镜像创建会启动一个全新的工作负载。从内存模板创建则直接进入模板预热后的状态。两种创建方式都会返回 `sandboxId` 和访问网关所需的 `accessToken`。\n\n手写 HTTP 客户端时，为一次创建生成一个 `Idempotency-Key`。如果连接中断，用原来的键和请求体重试，避免多分配一个沙箱。[查看完整请求](../api/#create)\n\n## 挂起和恢复 {#pause}\n\n挂起时，控制面先让流量排空，再保存进程状态。恢复时，兼容的节点读取快照，网关切换到新的执行实例。沙箱 ID 保持不变。\n\n```python\nfrom kontinue import Sandbox\n\nwith Sandbox.create(base_image=\"docker.io/kontinue/python-agent:dev\") as sandbox:\n    sandbox.files.write(\"/tmp/step.txt\", \"after download\")\n    sandbox.pause()\n    sandbox.resume()\n    print(sandbox.files.read(\"/tmp/step.txt\"))\n```\n\n显式调用 `resume()` 可以把恢复等待放在你选择的位置。对挂起沙箱发起已认证的网关请求，也会触发自动恢复。下一条请求的耗时会包含这次恢复。\n\n## 从运行现场派生 {#fork}\n\n`POST /v1/sandboxes/{id}/fork` 给正在运行的父实例拍一次快照，再从这个时刻创建子实例。请求体 `{\"count\":2}` 创建两个分支。保存返回的每个子实例 ID，分别使用各自的访问令牌。\n\n子实例拥有独立的进程内存。挂载同一个可写共享卷时，对卷内文件的修改对其他挂载者可见。实验结束后，分别删除父实例和每个子实例。\n",
+      "templates": "如果程序每次启动都要加载模型或建索引，可以在准备完毕后保存进程内存。之后创建的沙箱从这个时刻继续执行。\n\n## 选择抓取时机 {#warmup}\n\n向 `POST /v1/templates` 传入 `baseImage`、`name` 和 `warmupScript`。构建沙箱会运行脚本，并在脚本成功退出后抓取快照。启动后台服务的脚本应当等到服务能处理请求，再退出。\n\n仓库示例里的 Python 服务先创建 2,048 项索引，再监听 8000 端口。预热脚本会请求 `/state`，确认索引可查。每个租户自己的凭据在创建实例时通过 `envVars` 注入。\n\n## 跑一次双实例实验 {#experiment}\n\n在[快速开始](../quickstart/#connect)配置好的终端运行下面的示例。它会构建模板、创建 A 和 B 两个沙箱，并在结束时清理本次资源。\n\n{{templateDemo}}\n\n| 观察项 | 应该看到什么 |\n| --- | --- |\n| 读取 A、B 的 marker | 两个值相同。这个随机值是在抓取快照前生成的。 |\n| 只向 A 发一次 POST /inc | A 的计数变为 1，B 仍为 0。 |\n| 从两个实例查询 term-42 | 都返回 42。索引已经在内存里。 |\n\n## 在应用里复用模板 {#clone}\n\n构建返回的 `phase` 为 `Ready` 时，保存它的 `templateId`。之后把这个 ID 传给 `Sandbox.create(template_id)`。构建模板的机器和恢复模板的机器需要兼容，详见[恢复路径](../architecture/#restore)。\n",
+      "commands": "用 commands.run() 等待一条命令完成。启动长时间运行的任务时，拿到进程句柄后就可以继续做别的事。\n\n## 读取命令输出 {#output}\n\n下面的代码放在[快速开始](../quickstart/#run)的 `with` 代码块内。返回值保留标准输出、标准错误和退出码。Python 的命令超时以秒为单位。\n\n```python\nresult = sandbox.commands.run(\"pwd\", timeout=5)\nprint(result.stdout.strip())\nprint(result.exit_code)\n```\n\n非零退出码会触发 `CommandExitError`。捕获它后可以从 `error.result.stderr` 读取进程报错，和网关连接失败区分开来。\n\n## 跟踪后台进程 {#background}\n\n```python\ntask = sandbox.commands.run(\"sleep 1 && echo ready\", background=True)\nresult = task.wait()\nprint(result.stdout.strip())\n```\n\n用 `task.pid` 记录进程号。轮询或等待的客户端断开后，可以在同一个沙箱通过 `sandbox.commands.connect(pid)` 重新获取句柄。\n\n## 打开交互终端 {#terminal}\n\n需要交互输入或调整窗口尺寸时，使用 `sandbox.pty.create()`。会话建立后，调用 `send_input()` 发字节、`resize()` 设置行列数、`wait()` 取得退出码。短暂断开 WebSocket 后，使用 `sandbox.pty.connect(pid)` 接回原进程。\n",
+      "files": "只给一个进程用的中间结果，可以写在沙箱里。多个沙箱要一起读写的工作目录，适合放在共享卷上。\n\n## 写入和读取文件 {#files}\n\n在已经创建的沙箱里，下面这几行会写入文本，再读回原文。处理模型或压缩包时，写入 bytes，读取时指定 `format=\"bytes\"`。\n\n```python\nsandbox.files.write(\"/tmp/note.txt\", \"checkpoint complete\")\ntext = sandbox.files.read(\"/tmp/note.txt\")\nprint(text)\n```\n\n## 给两个沙箱挂同一个卷 {#mount}\n\n先向 `POST /v1/volumes` 发送 `{\"volumeId\":\"workbench\"}`。在创建沙箱的请求体中加入下面的挂载配置。第二个沙箱也挂载这个 volumeId，就能看见第一个沙箱写入的文件。\n\n```json\n{\n  \"baseImage\": \"docker.io/kontinue/python-agent:dev\",\n  \"volumes\": [{\"volumeId\": \"workbench\", \"mountPath\": \"/data\", \"readOnly\": false}]\n}\n```\n\n把读取方的 `readOnly` 改为 `true`，它可以检查结果，但写入会失败。所有承载这个卷的工作节点都要能在同一路径访问同一个共享文件系统。\n\n## 备份与释放 {#cleanup}\n\n卷里的数据需要单独备份。抓取进程内存快照时，共享目录仍由底层文件系统管理。\n\n先删除引用卷的沙箱，再请求 `DELETE /v1/volumes/workbench`。有沙箱或待完成的派生请求仍在引用时，API 返回 409。删除卷记录后，旧的后端目录由运维人员回收。\n",
+      "sdk": "Python 和 TypeScript 客户端都提供沙箱、命令和文件接口。创建请求发往 API Server，沙箱内的读写和执行请求由 SDK 带上实例令牌发往网关。\n\n## Python {#python}\n\n先按[快速开始](../quickstart/#connect)设置环境变量。下面的代码使用仓库 `sdk/python/kontinue.py`。退出上下文后，客户端会释放实例。\n\n{{python}}\n\n在异步应用里可以导入 `AsyncSandbox`，用 `async with await AsyncSandbox.create(...)` 管理实例。\n\n## TypeScript {#typescript}\n\n把示例放在仓库根目录的 `hello.mts`，使用支持原生 TypeScript 的 Node.js 22.18+ 运行 `node hello.mts`。连接配置与 Python 相同。TypeScript 使用 `timeoutMs` 设置空闲超时。\n\n{{typescript}}\n\n## 连接配置 {#configuration}\n\n| 环境变量 | 作用 |\n| --- | --- |\n| KONTINUE_API_URL | 创建、挂起、恢复和删除沙箱的 API 地址。 |\n| KONTINUE_GATEWAY_URL | 执行命令、读写文件和打开 PTY 的网关地址。 |\n| KONTINUE_TENANT_TOKEN | 当前租户的 API 凭据。 |\n\nKind 的本地端口与 SDK 的默认端口不同。连接失败时，先确认当前终端导出的两个 URL。Go 客户端位于 `pkg/sdk`，手写请求可参考 [HTTP API](../api/)。\n",
+      "api": "直接调用 HTTP 时，需要区分两套凭据。租户令牌用于管理资源，沙箱访问令牌用于在某一个实例里执行操作。\n\n## 创建沙箱 {#create}\n\n先配置[地址和租户令牌](../quickstart/#connect)。每次要创建新实例时运行 `export CREATE_KEY=\"$(uuidgen)\"`。重试同一次创建时保留原值。\n\n{{create}}\n\n从返回的 JSON 里取出 `sandboxId` 和 `accessToken`，在当前终端分别赋给 `SANDBOX_ID` 和 `ACCESS_TOKEN`。后面两个示例使用这两个变量。\n\n## 通过网关执行 {#gateway}\n\n{{gateway}}\n\n在返回的 JSON 里检查 `stdout` 和 `exitCode`。命令执行成功时应看到 hello 和退出码 0。用完后，通过生命周期 API 删除刚才创建的实例。\n\n{{release}}\n\n## 常用端点 {#routes}\n\n| 方法与路径 | 用途 |\n| --- | --- |\n| GET /v1/sandboxes | 分页列出本租户的沙箱。 |\n| POST /v1/sandboxes/{id}/suspend | 挂起实例并保存状态。 |\n| POST /v1/sandboxes/{id}/resume | 恢复挂起的实例。 |\n| POST /v1/sandboxes/{id}/fork | 从正在运行的父实例创建子实例。 |\n| POST /v1/templates | 在构建沙箱内预热并抓取模板。 |\n| POST /v1/volumes | 创建可挂载的共享卷。 |\n\n## 排查失败请求 {#errors}\n\n401 时，检查令牌和目标端口是否配对。409 表示操作与资源当前状态冲突，例如删除仍在使用的卷。503 时，检查服务就绪状态以及是否有兼容的工作节点。记录响应头里的 `X-Trace-ID`，运维人员可以用它查到该次请求的时间线。\n",
+      "deployment": "在已有 Kubernetes 集群上部署 Kontinue，先准备工作节点和外部存储，再安装仓库里的 Helm chart。只想在本机跑一个沙箱时，可以走 [Kind 快速开始](../quickstart/)。\n\n## 准备工作节点 {#workers}\n\n工作节点运行 Linux、containerd、gVisor 和 Kontinue CRI shim。默认的 systrap 平台可以在没有 /dev/kvm 的节点上运行。启用 FUSE，按仓库 `deploy/production/README.md` 配置 RuntimeClass、节点标签和 kubelet checkpoint。\n\n要跨节点恢复既有进程，节点必须具有兼容的 CPU 和 runsc 版本。使用共享卷时，检查所有节点上的挂载路径、卷存储标识和目录权限。\n\n## 准备服务和凭据 {#services}\n\n- PostgreSQL 保存持久元数据。连接到可写主库，给应用账号迁移表结构的权限。\n- Redis 保存路由和 Carrier 池。连接到主节点，使用所有副本一致的连接配置。\n- S3 兼容存储保存快照。节点需要读写对象，API 需要读取和回收对象。\n- 在 kontinue-system 中创建 chart 引用的 Secret 和信任根。具体的键名和证书身份见同版本 chart 的 README。\n\n## 验证并安装 chart {#install}\n\n将四个组件镜像的 digest、存储地址和卷存储标识写入 `site.yaml`。先做服务端校验，确认目标集群接受渲染出来的资源。\n\n{{manifest}}\n\n使用已准备好的命名空间安装。等 DaemonSet 的 Ready 节点数与预期一致，再对 API 和网关的 HTTPS `/readyz` 做检查。\n\n{{install}}\n"
+    },
+    "en": {
+      "quickstart": "Create a sandbox on a local Kind cluster and have it print `Hello, Kontinue!`. Run the commands from the root of your Kontinue checkout.\n\n## Prepare a cluster {#cluster}\n\nInstall Docker, kind, kubectl, Go, Rust, Python 3.10+, and either Helm or the Cilium CLI. Linux workers need access to `/dev/fuse`. If you already have a Kontinue cluster, go straight to the connection settings.\n\n```bash\nmake kind-up\nkubectl --context kind-kontinue-dev -n kontinue-system get pods\n```\n\nThe first run builds the binaries and images, then loads them into Kind. Wait for the API server, gateway and worker daemons to become ready.\n\n## Connect to the API and gateway {#connect}\n\nKind exposes the lifecycle API on port 18081 and the gateway on port 18080. The Python client ships in the checkout. Add it to the module search path in your current shell.\n\n{{connection}}\n\nRead the local tenant credential from the development cluster. For an existing installation, use the two URLs and tenant token supplied by its operator.\n\n{{tenant}}\n\n## Run your first command {#run}\n\nSave the example as `hello.py` at the repository root. Run `python3 hello.py` in the same shell. Kind already has the Python image this example uses.\n\n{{python}}\n\nIf you see `Hello, Kontinue!`, both the create request and the gateway call succeeded. Leaving the `with` block deletes the sandbox. To keep a running program for later, use [pause and resume](../lifecycle/#pause).\n\n## Where to go next {#next}\n\nTry the [two-clone experiment](../templates/#experiment) to see what happens to data held in memory. When you have finished with the whole local cluster, `make kind-down` deletes kontinue-dev.\n",
+      "architecture": "A sandbox crosses three boundaries on its way to the first command. The API owns its lifecycle, the worker runs it, and the gateway delivers traffic to the guest.\n\n## Component responsibilities {#components}\n\n| Component | Responsibility |\n| --- | --- |\n| API server | Accepts create, suspend and resume requests. Records sandbox state in PostgreSQL. |\n| Carrier Pod | Holds a Pod IP and network namespace ready for a guest. |\n| kontinued | Prepares snapshots on a worker, starts gVisor and reports readiness. |\n| ktd | Runs as PID 1 in the guest. Binds the instance identity and serves commands and files. |\n| Gateway | Looks up the route in Redis and forwards authenticated requests to the guest. |\n\n## Follow a create request {#request}\n\n1. The client submits an image or template ID. The API assigns a sandbox ID and records `CREATING`.\n2. Placement selects a compatible worker and claims a Carrier. An empty pool adds a Pod creation step.\n3. The worker starts or restores the workload. ktd accepts the credentials for this execution and releases the processes.\n4. The API records `RUNNING` and publishes the route. The client can now send commands and file requests through the gateway with its sandbox token.\n\n## How memory is restored {#restore}\n\nL1 reuses snapshot files pinned in tmpfs. L2 assembles the snapshot from chunks on local storage. L3 exposes a demand-paged file through ArenaFS and fetches missing chunks from a peer or the object store.\n\nA memory restore needs a matching architecture, CPU profile and runsc version. Check worker compatibility before investigating cache locality.\n",
+      "lifecycle": "A sandbox keeps its ID across suspend and resume. Fork it when you need independent copies of a running program at the same point in its work.\n\n## Create and retry {#create}\n\nA base image starts a fresh workload. A memory template starts at the point its warmup finished. Both return a `sandboxId` and an `accessToken` for gateway calls.\n\nWhen calling HTTP directly, generate an `Idempotency-Key` per create operation. If the connection drops, retry with the same key and body to recover the original sandbox. [See the create request](../api/#create)\n\n## Pause and resume {#pause}\n\nSuspend drains traffic before capturing the processes. On resume, a compatible worker restores them and the gateway switches to the new execution. The sandbox ID stays the same.\n\n```python\nfrom kontinue import Sandbox\n\nwith Sandbox.create(base_image=\"docker.io/kontinue/python-agent:dev\") as sandbox:\n    sandbox.files.write(\"/tmp/step.txt\", \"after download\")\n    sandbox.pause()\n    sandbox.resume()\n    print(sandbox.files.read(\"/tmp/step.txt\"))\n```\n\nCall `resume()` to choose when your application waits for the restore. An authenticated gateway request to a suspended guest also wakes it. That request includes the restore time.\n\n## Fork a running guest {#fork}\n\nSend `{\"count\":2}` to `POST /v1/sandboxes/{id}/fork` to capture the live parent once and start two children from that point. Keep each child's ID and use its own access token.\n\nEach child has its own process memory. Writes to a shared writable volume remain visible to other guests mounting it. Delete each child and the parent when the experiment ends.\n",
+      "templates": "If every launch loads a model or builds an index, capture the process after that work finishes. New sandboxes can then begin with the initialized data already in memory.\n\n## Pick a capture point {#warmup}\n\nSend a `baseImage`, `name` and `warmupScript` to `POST /v1/templates`. The builder runs the script and takes a snapshot after it exits successfully. If the script starts a background service, have it wait until the service answers a request.\n\nThe Python example builds a 2,048-entry index before listening on port 8000. Its warmup script calls `/state` to check the index. Pass tenant-specific credentials through `envVars` when creating each instance.\n\n## Run the two-clone experiment {#experiment}\n\nRun the example from the shell configured in the [quickstart](../quickstart/#connect). It builds one template, creates sandboxes A and B, and cleans up the resources it creates.\n\n{{templateDemo}}\n\n| Observation | Expected result |\n| --- | --- |\n| Read the marker in A and B | Both match. The service generated that random value before capture. |\n| Send POST /inc to A only | A reports 1. B still reports 0. |\n| Look up term-42 in each guest | Both return 42 from the in-memory index. |\n\n## Reuse a template in an application {#clone}\n\nKeep the `templateId` when the build returns `phase: Ready`. Pass that ID to `Sandbox.create(template_id)` for later instances. Workers restoring the template need to be compatible with the builder. [Read about restore paths](../architecture/#restore)\n",
+      "commands": "Use commands.run() when the next step needs a command's result. For longer jobs, request a handle and collect the output when you need it.\n\n## Read command output {#output}\n\nPut this code inside the `with` block from the [quickstart](../quickstart/#run). The result holds stdout, stderr and the exit code. The Python command timeout is in seconds.\n\n```python\nresult = sandbox.commands.run(\"pwd\", timeout=5)\nprint(result.stdout.strip())\nprint(result.exit_code)\n```\n\nA nonzero exit raises `CommandExitError`. Read `error.result.stderr` on the exception to distinguish a guest program failure from a lost gateway connection.\n\n## Follow a background process {#background}\n\n```python\ntask = sandbox.commands.run(\"sleep 1 && echo ready\", background=True)\nresult = task.wait()\nprint(result.stdout.strip())\n```\n\nSave `task.pid`. If the waiting client disconnects, call `sandbox.commands.connect(pid)` in the same sandbox to obtain another handle.\n\n## Open an interactive terminal {#terminal}\n\nFor interactive input and window resizing, start a session with `sandbox.pty.create()`. Send bytes with `send_input()`, set rows and columns with `resize()`, and read the exit code with `wait()`. After a WebSocket disconnect, `sandbox.pty.connect(pid)` reconnects to the same process.\n",
+      "files": "Use the guest filesystem for one sandbox's working files. Mount a shared volume when two sandboxes need to read or publish results in the same directory.\n\n## Write and read a file {#files}\n\nWith an existing sandbox, write a string and read it back. For a model or an archive, write bytes and read with `format=\"bytes\"`.\n\n```python\nsandbox.files.write(\"/tmp/note.txt\", \"checkpoint complete\")\ntext = sandbox.files.read(\"/tmp/note.txt\")\nprint(text)\n```\n\n## Mount one volume in two guests {#mount}\n\nSend `{\"volumeId\":\"workbench\"}` to `POST /v1/volumes`. Include the following mount when creating a sandbox. Mount the same volume ID in a second sandbox to read the first guest's files.\n\n```json\n{\n  \"baseImage\": \"docker.io/kontinue/python-agent:dev\",\n  \"volumes\": [{\"volumeId\": \"workbench\", \"mountPath\": \"/data\", \"readOnly\": false}]\n}\n```\n\nSet `readOnly` to `true` for a reader that only inspects results. Workers hosting this volume must see the same shared filesystem at the same path.\n\n## Back up and release a volume {#cleanup}\n\nBack up volume data separately. A process checkpoint leaves shared directories under the control of the backing filesystem.\n\nDelete sandboxes referencing the volume, then call `DELETE /v1/volumes/workbench`. A live reference from a sandbox or a pending fork returns 409. After the volume record is deleted, an operator can reclaim the old backing directory.\n",
+      "sdk": "The Python and TypeScript clients expose sandboxes, commands and files. Creation goes to the API server. The SDK attaches the instance token when it sends guest operations to the gateway.\n\n## Python {#python}\n\nSet the environment variables in the [quickstart](../quickstart/#connect). This example imports the client from `sdk/python/kontinue.py` in the checkout. Exiting the context releases the instance.\n\n{{python}}\n\nIn an asynchronous application, import `AsyncSandbox` and manage the instance with `async with await AsyncSandbox.create(...)`.\n\n## TypeScript {#typescript}\n\nSave the example as `hello.mts` at the repository root. With Node.js 22.18+ and native TypeScript support, run `node hello.mts`. It reads the same connection settings as Python. The TypeScript sandbox idle timeout is `timeoutMs`.\n\n{{typescript}}\n\n## Connection settings {#configuration}\n\n| Environment variable | Purpose |\n| --- | --- |\n| KONTINUE_API_URL | Lifecycle endpoint for creating, suspending, resuming and deleting a sandbox. |\n| KONTINUE_GATEWAY_URL | Gateway for commands, files and PTY connections. |\n| KONTINUE_TENANT_TOKEN | Tenant credential for API requests. |\n\nThe Kind host ports differ from the SDK defaults. Check both URLs in the current shell if a connection fails. The Go client lives in `pkg/sdk`. For direct requests, see the [HTTP API](../api/).\n",
+      "api": "Direct HTTP calls use two credentials. The tenant token manages resources. A sandbox access token authorizes guest operations on one particular instance.\n\n## Create a sandbox {#create}\n\nConfigure the [endpoints and tenant token](../quickstart/#connect). Run `export CREATE_KEY=\"$(uuidgen)\"` for each new instance you intend to create. Keep its value for retries of the same creation.\n\n{{create}}\n\nRead `sandboxId` and `accessToken` from the JSON response. Assign their values to `SANDBOX_ID` and `ACCESS_TOKEN` in the current shell for the next two calls.\n\n## Execute through the gateway {#gateway}\n\n{{gateway}}\n\nCheck `stdout` and `exitCode` in the JSON response. Expect hello and exit code 0. Release the instance through the lifecycle API when you finish.\n\n{{release}}\n\n## Common endpoints {#routes}\n\n| Method and path | Purpose |\n| --- | --- |\n| GET /v1/sandboxes | Page through sandboxes belonging to this tenant. |\n| POST /v1/sandboxes/{id}/suspend | Suspend an instance and save its state. |\n| POST /v1/sandboxes/{id}/resume | Restore a suspended instance. |\n| POST /v1/sandboxes/{id}/fork | Create children from a running parent. |\n| POST /v1/templates | Run a warmup and capture a template in a builder sandbox. |\n| POST /v1/volumes | Create a mountable shared volume. |\n\n## Diagnose a failed request {#errors}\n\nFor a 401, check the credential and destination port together. A 409 indicates a conflict with the resource state, such as a mounted volume you tried to delete. For a 503, check service readiness and the availability of compatible workers. Keep the `X-Trace-ID` response header so an operator can look up the request timeline.\n",
+      "deployment": "On an existing Kubernetes cluster, prepare the workers and external stores before installing the Helm chart from the checkout. For a first sandbox on a laptop, follow the [Kind quickstart](../quickstart/).\n\n## Prepare the workers {#workers}\n\nWorkers run Linux, containerd, gVisor and the Kontinue CRI shim. The default systrap platform works without /dev/kvm. Enable FUSE and follow `deploy/production/README.md` in your release for the RuntimeClass, node labels and kubelet checkpoint settings.\n\nWorkers that resume the same process need compatible CPU profiles and runsc versions. For shared volumes, verify the mount path, store identifier and directory permissions on every worker.\n\n## Supply stores and credentials {#services}\n\n- PostgreSQL stores durable metadata. Connect to the writable primary and allow schema migrations.\n- Redis holds routes and the Carrier pool. Point every replica at the same primary.\n- An S3-compatible store holds snapshots. Workers read and write objects. The API reads and collects them.\n- Provision the chart's Secrets and trust bundles in kontinue-system. Use the key names and certificate identities in the README shipped with your chart.\n\n## Validate and install the chart {#install}\n\nPut the four component image digests, store endpoints and volume store ID in `site.yaml`. Check that the target cluster accepts the rendered resources.\n\n{{manifest}}\n\nInstall into the prepared namespace. Check that DaemonSet readiness matches the worker count, then check the HTTPS `/readyz` endpoints on both the API and gateway.\n\n{{install}}\n"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+/* Host theme for the standalone Ilograph export. Resource colors, icons and layout belong to the model. */
+body.local {
+  --background-color: var(--soft);
+  --background-color2: var(--side);
+  background: var(--side);
+  font-family: var(--sans);
+}
+body.local button:not(.material-icons), body.local input, body.local #annotations, body.local #diagramOverview {
+  font-family: var(--sans);
+}
+body.local #blocksView { background: var(--side); }
+body.local #topbar {
+  background-color: var(--bg) !important; /* The export sets the perspective color inline. */
+  border-bottom: 1px solid var(--border);
+  box-shadow: none;
+  filter: none;
+}
+body.local #topbar button:not(.button), body.local #topbar span, body.local #topbar label { color: var(--ink); }
+body.local #detailSlider { --mdc-theme-secondary: var(--accent); }
+body.local #topbar .mdc-slider__track-container { background-color: var(--border); }
+body.local #topbar .mdc-slider__track { background-color: var(--accent); }
+body.local #topbar .mdc-slider__thumb { stroke: var(--accent); fill: var(--accent); }
+body.local #annotations #annotationsMain, body.local #diagramOverviewContainer,
+body.local #actionPanel, body.local #findWidget {
+  background: var(--bg);
+  color: var(--ink);
+  filter: none;
+}
+body.local #blocksAnnotations > .gutter { background: var(--border); }
+body.local #annotations #notesNotes, body.local #overviewPerspectiveCount { color: var(--muted); }
+body.local #annotations .body, body.local #overviewContent { color: var(--text); }
+body.local #annotations a, body.local #diagramOverview a, body.local .perspectiveLink, body.local .internalLink {
+  color: var(--accent) !important;
+}
+body.local #annotations .button, body.local #annotations .tabButton { filter: none; }
+body.local #annotations .tabButton { background: var(--bg); color: var(--text); }
+body.local #annotations :is(#wt_start, #wt_next) { background: var(--button); border-color: var(--button); color: var(--button-ink); border-radius: 5px; }
+body.local #actionPanel, body.local #findWidget { border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); }
+body.local #actionPanel .action, body.local #findInput { color: var(--ink); background-color: var(--bg); }
+body.local #actionPanel .action:hover { background: var(--hover); }
+body.local .client #perspectiveTray {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  box-shadow: none;
+  filter: none;
+}
+body.local #perspectiveTray .perspectiveTab {
+  color: var(--muted) !important;
+  padding: 7px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: none;
+  white-space: nowrap;
+  opacity: 1;
+}
+body.local #perspectiveTray .perspectiveTab:hover { background: var(--hover); }
+body.local #perspectiveTray .perspectiveTab.selected { color: var(--ink) !important; background: var(--selected); box-shadow: inset 0 -2px var(--accent); }
+body.local #perspectiveTray #homeButton { color: var(--text); background: var(--bg); box-shadow: none; }
+body.local #curtain { background-color: var(--side); }
+html[data-docs-embed] #darkmode { display: none; }
+body.local #notesTabButton .material-icons { color: var(--text); }
+body.local #detailControl .mdc-slider__thumb circle { fill: var(--ink); stroke: var(--bg); }

@@ -1,0 +1,32 @@
+@font-face {
+  font-family: "Kontinue Inter";
+  src: url("/assets/fonts/inter.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF;
+}
+@font-face {
+  font-family: "Kontinue Plex Mono";
+  src: url("/assets/fonts/plex-mono.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --bg: #fff; --side: #f8f8f6; --ink: #282824; --text: #44453e;
+  --muted: #686963; --border: #e1e1da; --soft: #f4f4f0;
+  --hover: #eeeeea; --selected: #f3e7de; --accent: #a45026;
+  --hero: #f9f6ef; --button: #2b2b27; --button-ink: #fff;
+  --shadow: 0 12px 38px #211f191a; --sidebar: 248px; --header: 62px;
+  --sans: "Kontinue Inter", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  --mono: "Kontinue Plex Mono", "PingFang SC", "Microsoft YaHei", ui-monospace, monospace;
+  font: 100%/1.5 var(--sans);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark; --bg: #232421; --side: #1e1f1d; --ink: #f3f1e9;
+  --text: #d7d7ce; --muted: #aaa9a0; --border: #41413c; --soft: #2c2d29;
+  --hover: #373833; --selected: #45372e; --accent: #e9a478;
+  --hero: #32302a; --button: #ede6d7; --button-ink: #282821; --shadow: 0 12px 38px #08080860;
+}

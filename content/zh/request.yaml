@@ -1,0 +1,210 @@
+# Kontinue development checkout based on 66df5b8. Direct worker RPC, ready memory template.
+resources:
+- name: "客户端"
+  id: client
+  description: |
+    向 API 服务发送生命周期请求，向网关发送命令执行请求。
+- name: "控制面与入口"
+  id: control
+  children:
+  - name: "API 服务"
+    id: api
+    description: |
+      分配实例并提交生命周期状态。
+  - name: "网关"
+    id: gateway
+    description: |
+      校验沙箱令牌，将请求转发至 Carrier Pod IP 上的目标端口。
+- name: "持久状态与目录"
+  id: store
+  children:
+  - name: "PostgreSQL"
+    id: db
+    description: |
+      保存沙箱、模板和执行代次。
+  - name: "Redis"
+    id: redis
+    description: |
+      记录空闲 Carrier、节点归属和生效的路由。
+  - name: "快照对象存储"
+    id: s3
+    description: |
+      保存可跨节点读取的内存块和清单。
+- name: "Kubernetes 工作节点"
+  id: node
+  children:
+  - name: "kontinued"
+    id: worker
+    description: |
+      准备检查点文件，调用 runsc，并初始化 ktd。
+  - name: "Carrier 网络命名空间"
+    id: carrier
+    children:
+    - name: "ktd 与工作负载"
+      id: guest
+      description: |
+        ktd 在沙箱内以 PID 1 运行，负责设置实例凭据、执行命令和处理文件请求。
+perspectives:
+- name: "沙箱创建与命令执行"
+  sequence:
+    start: client
+    steps:
+    - to: api
+      label: "创建实例"
+      description: |
+        客户端请求从已就绪的内存模板创建沙箱。API 服务分配沙箱 ID。
+        ##### internal/apiserver/server.go · CreateSandbox
+    - toAndBack: db
+      label: "保存创建意图"
+      description: |
+        保存 CREATING 状态和 ExecutionID，使控制面可在中断后继续创建。
+        ##### internal/apiserver/server.go · createSandboxRecord
+    - toAndBack: redis
+      label: "预留 Carrier"
+      description: |
+        筛选兼容的工作节点，为本次操作预留一个空闲 Carrier。
+        ##### internal/apiserver/placement.go · SelectAndClaimSlot
+    - toAndBack: db
+      label: "保存分配结果"
+      description: |
+        在发送激活请求前保存节点、槽位和 Pod 标识。
+        ##### internal/apiserver/activation.go · advanceActivation
+    - to: worker
+      label: "激活槽位"
+      description: |
+        通过工作节点 RPC 发送 ActivateSlot 请求。节点上的 Arena 准备模板恢复所需的文件视图。
+        ##### internal/node/hydrator/service.go · hydrateSlot
+    - toAndBack: guest
+      label: "恢复并初始化"
+      description: |
+        工作节点执行 runsc restore，随后调用 ktd 的 HeldInit 设置实例凭据，并恢复工作负载的执行。
+        ##### internal/node/hydrator/service.go · waitAndHeldInit
+    - to: api
+      label: "确认已激活"
+      description: |
+        工作节点返回槽位、执行 ID 和 Pod IP。API 服务核对激活结果。
+        ##### internal/apiserver/activation.go · advanceActivation
+      color: gray
+    - toAndBack: db
+      label: "提交 RUNNING"
+      description: |
+        将沙箱标记为运行中，并保存相应事件。此时还需要发布路由。
+        ##### internal/apiserver/activation.go · advanceActivation
+    - toAndBack: redis
+      label: "发布路由"
+      description: |
+        发布路由时校验节点归属和执行 ID。Redis 拒绝过期的更新。
+        ##### internal/store/redis.go · PublishRoute
+    - to: client
+      label: "返回创建结果"
+      description: |
+        API 服务向客户端返回 sandboxId 和 accessToken。
+        ##### internal/apiserver/server.go · handleSandboxes
+      color: gray
+    - to: gateway
+      label: "执行第一条命令"
+      description: |
+        客户端使用实例 ID 和访问令牌向网关提交命令执行请求。
+        ##### internal/gateway/proxy.go · handleProxy
+    - toAndBack: redis
+      label: "登记请求并查询路由"
+      description: |
+        Redis 登记正在处理的请求并返回路由。网关校验沙箱令牌后转发请求。
+        ##### internal/store/redis.go · AdmitRoute
+    - toAndBack: guest
+      label: "通过 ktd 执行命令"
+      description: |
+        网关将进程请求转发给 Carrier Pod IP 上的 ktd。ktd 执行命令并返回结果。
+        ##### crates/ktd/src/lib.rs · dispatch_route
+    - to: client
+      label: "返回输出"
+      description: |
+        客户端读取标准输出和退出码。
+        ##### internal/gateway/proxy.go · handleProxy
+      color: gray
+- name: "运行拓扑"
+  relations:
+  - from: client
+    to: api
+    label: "生命周期"
+  - from: client
+    to: gateway
+    label: "执行 / 文件"
+  - from: api
+    to: db
+    label: "状态"
+  - from: api
+    to: redis
+    label: "预留 / 路由"
+  - from: api
+    to: worker
+    label: "激活"
+  - from: gateway
+    to: redis
+    label: "查路由"
+  - from: gateway
+    to: guest
+    label: "转发"
+  - from: worker
+    to: guest
+    label: "恢复 / 初始化"
+  - from: worker
+    to: s3
+    label: "缺页读取"
+  walkthrough:
+  - select: client, api
+    highlight: api
+    text: |
+      客户端请求从已就绪的内存模板创建沙箱。API 服务分配沙箱 ID。
+  - select: api, db
+    highlight: db
+    text: |
+      保存 CREATING 状态和 ExecutionID，使控制面可在中断后继续创建。
+  - select: api, redis
+    highlight: redis
+    text: |
+      筛选兼容的工作节点，为本次操作预留一个空闲 Carrier。
+  - select: api, db
+    highlight: db
+    text: |
+      在发送激活请求前保存节点、槽位和 Pod 标识。
+  - select: api, worker
+    highlight: worker
+    text: |
+      通过工作节点 RPC 发送 ActivateSlot 请求。节点上的 Arena 准备模板恢复所需的文件视图。
+  - select: worker, guest
+    highlight: guest
+    text: |
+      工作节点执行 runsc restore，随后调用 ktd 的 HeldInit 设置实例凭据，并恢复工作负载的执行。
+  - select: worker, api
+    highlight: api
+    text: |
+      工作节点返回槽位、执行 ID 和 Pod IP。API 服务核对激活结果。
+  - select: api, db
+    highlight: db
+    text: |
+      将沙箱标记为运行中，并保存相应事件。此时还需要发布路由。
+  - select: api, redis
+    highlight: redis
+    text: |
+      发布路由时校验节点归属和执行 ID。Redis 拒绝过期的更新。
+  - select: api, client
+    highlight: client
+    text: |
+      API 服务向客户端返回 sandboxId 和 accessToken。
+  - select: client, gateway
+    highlight: gateway
+    text: |
+      客户端使用实例 ID 和访问令牌向网关提交命令执行请求。
+  - select: gateway, redis
+    highlight: redis
+    text: |
+      Redis 登记正在处理的请求并返回路由。网关校验沙箱令牌后转发请求。
+  - select: gateway, guest
+    highlight: guest
+    text: |
+      网关将进程请求转发给 Carrier Pod IP 上的 ktd。ktd 执行命令并返回结果。
+  - select: gateway, client
+    highlight: client
+    text: |
+      客户端读取标准输出和退出码。
